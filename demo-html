@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CoreXtech Skills — Learn. Build. Deploy.</title>
+  <meta name="description" content="CoreXtech Skills: hands‑on Linux, DevOps, Cloud & IT training. Learn industry skills with practical labs, projects, and mentoring." />
+  <meta name="theme-color" content="#6b21a8" />
+  <meta property="og:title" content="CoreXtech Skills — Learn. Build. Deploy." />
+  <meta property="og:description" content="Hands‑on Linux, DevOps, Cloud & IT training with practical labs and projects." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dummyimage.com/1200x630/1f1035/ffffff&text=CoreXtech+Skills" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#0b0716;          /* deep night */
+      --bg-soft:#120a24;     /* secondary panel */
+      --txt:#e9e5f7;         /* primary text */
+      --muted:#b6a9db;       /* muted text */
+      --brand:#7c3aed;       /* purple */
+      --brand-700:#6d28d9;
+      --brand-600:#7c3aed;
+      --brand-500:#8b5cf6;
+      --accent:#22d3ee;      /* cyan accent */
+      --ok:#22c55e;          /* green */
+      --warn:#f59e0b;        /* amber */
+      --danger:#ef4444;      /* red */
+      --radius:18px;
+      --shadow:0 10px 30px rgba(124,58,237,.25), 0 2px 10px rgba(0,0,0,.35);
+      --card-shadow:0 8px 20px rgba(0,0,0,.35);
+      --ring:0 0 0 3px rgba(124,58,237, .35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(124,58,237,.25), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(34,211,238,.18), transparent 60%),
+        linear-gradient(180deg, #0d0620 0%, var(--bg) 80%);
+      color:var(--txt);
+      line-height:1.6;
+    }
+
+    /* Utility */
+    .container{max-width:1200px; margin:0 auto; padding:0 20px}
+    .grid{display:grid; gap:24px}
+    .btn{display:inline-flex; align-items:center; gap:.6rem; padding:.9rem 1.1rem; border-radius:999px; text-decoration:none; font-weight:600; border:1px solid transparent; box-shadow:var(--shadow); transition:transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn-primary{background:linear-gradient(135deg, var(--brand-600), var(--brand-500)); color:white}
+    .btn-primary:hover{box-shadow:0 12px 28px rgba(124,58,237,.35)}
+    .btn-ghost{background:rgba(255,255,255,.06); color:var(--txt); border-color:rgba(255,255,255,.12)}
+    .btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(8px);
+      background:linear-gradient(180deg, rgba(18,10,36,.85), rgba(18,10,36,.55));
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:.8rem; text-decoration:none; color:var(--txt)}
+    .logo{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:conic-gradient(from 210deg, var(--brand) 0 40%, var(--accent) 40% 70%, #312e81 70% 100%); box-shadow:0 6px 18px rgba(124,58,237,.45)}
+    .brand strong{font-weight:800; letter-spacing:.3px}
+    nav ul{display:flex; gap:18px; list-style:none; margin:0; padding:0}
+    nav a{color:var(--muted); text-decoration:none; padding:.6rem .8rem; border-radius:10px}
+    nav a:hover{color:var(--txt); background:rgba(255,255,255,.06)}
+    .nav-cta{display:flex; align-items:center; gap:10px}
+
+    .hero{position:relative; padding:84px 0 56px}
+    .hero .container{display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center}
+    .eyebrow{display:inline-flex; align-items:center; gap:.5rem; padding:.3rem .6rem; background:rgba(124,58,237,.15); color:#e9d5ff; border:1px solid rgba(124,58,237,.35); border-radius:999px; font-size:.8rem}
+    h1{font-size:clamp(32px, 5vw, 56px); line-height:1.05; margin:.6rem 0 1rem; letter-spacing:.2px}
+    .lead{font-size:1.1rem; color:var(--muted); max-width:56ch}
+    .hero-illustration{position:relative; background:linear-gradient(180deg, rgba(124,58,237,.15), rgba(34,211,238,.1)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:22px; box-shadow:var(--card-shadow)}
+    .code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background:#0d0a1b; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:18px; overflow:auto;
+      box-shadow: inset 0 0 0 1px rgba(124,58,237,.25), 0 10px 30px rgba(0,0,0,.4);
+    }
+    .kbd{display:inline-block; padding:.08rem .45rem; border-radius:6px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); font-family:inherit; font-size:.9em}
+
+    .section{padding:70px 0}
+    .section h2{font-size:clamp(24px,3.2vw,36px); margin:0 0 14px}
+    .section .sub{color:var(--muted); margin:0 0 26px}
+
+    .cards{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:22px}
+    .card{background:var(--bg-soft); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:20px; box-shadow:var(--card-shadow); position:relative; overflow:hidden}
+    .card:before{content:""; position:absolute; inset:-2px; border-radius:inherit; padding:2px; background:conic-gradient(from 180deg, transparent, rgba(124,58,237,.35), transparent 60%); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude}
+    .card h3{margin:0 0 6px}
+    .tag{display:inline-flex; align-items:center; gap:.45rem; font-size:.8rem; color:#d6bcfa; background:rgba(124,58,237,.14); border:1px solid rgba(124,58,237,.35); padding:.28rem .5rem; border-radius:999px}
+
+    .list{display:grid; gap:10px; color:var(--muted)}
+    .list li{list-style:none; display:flex; gap:.6rem}
+    .list svg{flex:0 0 18px}
+
+    .metrics{display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+    .metric{background:linear-gradient(180deg, rgba(124,58,237,.16), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:20px; text-align:center}
+    .metric .num{font-size:1.8rem; font-weight:800}
+    .metric .lab{color:var(--muted)}
+
+    .module{display:grid; grid-template-columns:.9fr 1.1fr; gap:26px; align-items:center}
+    .module .img{background:radial-gradient(600px 300px at 10% 10%, rgba(124,58,237,.25), transparent 60%); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:20px}
+
+    .faq{display:grid; gap:12px}
+    details{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:14px 16px}
+    details[open]{box-shadow:var(--card-shadow)}
+    summary{cursor:pointer; font-weight:600}
+
+    .cta{display:flex; flex-wrap:wrap; gap:14px}
+
+    footer{padding:30px 0; border-top:1px solid rgba(255,255,255,.08); color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero .container{grid-template-columns:1fr}
+      .module{grid-template-columns:1fr}
+      .cards{grid-template-columns:repeat(2, minmax(0,1fr))}
+      .metrics{grid-template-columns:repeat(2,1fr)}
+      nav ul{display:none}
+    }
+    @media (max-width: 620px){
+      .cards{grid-template-columns:1fr}
+      .metrics{grid-template-columns:1fr}
+    }
+
+    /* Floating WhatsApp */
+    .wa{position:fixed; right:18px; bottom:18px; width:58px; height:58px; border-radius:999px; background:#25D366; display:grid; place-items:center; box-shadow:0 10px 30px rgba(37,211,102,.4); z-index:60}
+    .wa svg{width:28px; height:28px; fill:#fff}
+    .wa:focus{outline:none; box-shadow:var(--ring)}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Primary">
+      <a class="brand" href="#home">
+        <span class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 12a8 8 0 1 1 16 0v0a8 8 0 0 1-16 0Z" fill="rgba(255,255,255,.85)"/>
+            <path d="M6 12a6 6 0 0 1 12 0c0 3.314-2.686 6-6 6" fill="url(#g)"/>
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#7c3aed"/>
+                <stop offset="1" stop-color="#22d3ee"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <strong>CoreXtech <span style="color:var(--brand-500)">Skills</span></strong>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="https://wa.me/XXXXXXXXXXX" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬 WhatsApp</a>
+        <a class="btn btn-primary" href="#enroll">Enroll Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div>
+        <span class="eyebrow">🚀 Hands‑on IT Training</span>
+        <h1>Learn Linux, DevOps & Cloud the practical way.</h1>
+        <p class="lead">At <strong>CoreXtech Skills</strong>, we focus on real‑world labs and job‑ready projects. Master the tools companies use every day — from Linux and Git to Docker, Kubernetes, Terraform, and AWS.</p>
+        <div class="cta" style="margin-top:16px">
+          <a class="btn btn-primary" href="#courses">Browse Courses</a>
+          <a class="btn btn-ghost" href="#projects">See Sample Projects</a>
+        </div>
+        <div class="metrics" style="margin-top:22px">
+          <div class="metric"><div class="num">30+ hrs</div><div class="lab">guided labs</div></div>
+          <div class="metric"><div class="num">8 tracks</div><div class="lab">curated paths</div></div>
+          <div class="metric"><div class="num">100%</div><div class="lab">project‑based</div></div>
+          <div class="metric"><div class="num">24×7</div><div class="lab">community</div></div>
+        </div>
+      </div>
+      <div class="hero-illustration">
+        <div class="code" aria-label="sample code">
+<pre><code># CoreXtech Skills — sample lab
+$ uname -r
+6.8.0-rc1
+
+# Create a user and set permissions
+$ sudo useradd devops && sudo passwd devops
+$ sudo usermod -aG docker devops
+
+# Build & run a container
+$ docker build -t corex/web .
+$ docker run -dp 8080:80 corex/web
+
+# Deploy with kubectl
+$ kubectl create deploy web --image=nginx
+$ kubectl expose deploy web --port=80 --type=LoadBalancer
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses" class="section">
+    <div class="container">
+      <h2>Popular Courses</h2>
+      <p class="sub">Short, intense, and hands‑on. Every module ends with a deployable project.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Linux Foundations</span>
+          <h3>Linux Admin Essentials</h3>
+          <p>CLI mastery, users & groups, networking, package mgmt, systemd, logs, shell scripting.</p>
+          <ul class="list">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+              20+ labs & 2 capstones
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+              Exam prep quizzes
+            </li>
+          </ul>
+          <div class="cta"><a class="btn btn-ghost" href="#enroll">Syllabus</a></div>
+        </article>
+        <article class="card">
+          <span class="tag">Containers</span>
+          <h3>Docker to Kubernetes</h3>
+          <p>Images, registries, Compose, Helm, K8s primitives, services, Ingress, RBAC, autoscaling.</p>
+          <ul class="list">
+            <li><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg> GitOps workflow</li>
+            <li><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg> Cloud labs on AWS</li>
+          </ul>
+          <div class="cta"><a class="btn btn-ghost" href="#enroll">Syllabus</a></div>
+        </article>
+        <article class="card">
+          <span class="tag">IaC</span>
+          <h3>Terraform on AWS</h3>
+          <p>Providers, modules, remote state, workspaces. Build VPCs, EC2, RDS, EKS like a pro.</p>
+          <ul class="list">
+            <li><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg> Reusable modules</li>
+            <li><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg> Policy as Code (OPA)</li>
+          </ul>
+          <div class="cta"><a class="btn btn-ghost" href="#enroll">Syllabus</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2>Why CoreXtech Skills?</h2>
+      <p class="sub">Built by practitioners. Designed for outcomes.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Project‑First Learning</h3>
+          <p>Every topic is taught through scenarios: you <em>build</em>, <em>break</em>, and <em>fix</em> real systems.</p>
+        </div>
+        <div class="card">
+          <h3>Career Support</h3>
+          <p>Portfolio reviews, mock interviews, resume tips, and referrals through our partner network.</p>
+        </div>
+        <div class="card">
+          <h3>Mentor Access</h3>
+          <p>Get unstuck fast with mentor office hours and an active 24×7 peer community.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects / Labs -->
+  <section id="projects" class="section">
+    <div class="container module">
+      <div class="img">
+        <div class="code">
+<pre><code># Sample Project — High‑Availability Web Stack
+- AWS: VPC, 2× public + 2× private subnets
+- EC2 Auto Scaling behind ALB
+- RDS Multi‑AZ
+- Bastion host + SSM
+- Observability: CloudWatch + Loki + Grafana
+- CI/CD: GitHub Actions → ECR → EKS (blue/green)
+</code></pre>
+        </div>
+      </div>
+      <div>
+        <h2>Ship real projects</h2>
+        <p class="sub">Graduate with a GitHub portfolio that shows employers what you can <em>do</em>.</p>
+        <ul class="list">
+          <li><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg> Production‑like cloud environments</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg> Automated tests & pipelines</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg> Monitoring, alerts, and on‑call playbooks</li>
+        </ul>
+        <div class="cta" style="margin-top:12px">
+          <a class="btn btn-primary" href="#enroll">Start Building</a>
+          <a class="btn btn-ghost" href="#contact">Talk to a Mentor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enrollment -->
+  <section id="enroll" class="section">
+    <div class="container">
+      <h2>Next Cohort — Enroll Today</h2>
+      <p class="sub">Limited seats. Live sessions + recordings + lifetime updates.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Weekday Batch</h3>
+          <p>Mon–Fri • 7–9 PM IST • 6 weeks</p>
+          <p><strong>₹14,999</strong> • Includes labs & projects</p>
+          <a class="btn btn-primary" href="#contact">Reserve Seat</a>
+        </div>
+        <div class="card">
+          <h3>Weekend Batch</h3>
+          <p>Sat–Sun • 10 AM–1 PM IST • 8 weeks</p>
+          <p><strong>₹16,999</strong> • Extra mentor hours</p>
+          <a class="btn btn-primary" href="#contact">Reserve Seat</a>
+        </div>
+        <div class="card">
+          <h3>Self‑Paced</h3>
+          <p>On‑demand videos + labs + Discord support</p>
+          <p><strong>₹9,999</strong> • Start anytime</p>
+          <a class="btn btn-primary" href="#contact">Get Access</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="container">
+      <h2>FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Do I need prior experience?</summary>
+          <p>Basic computer literacy helps. We begin with Linux fundamentals before moving to containers and cloud.</p>
+        </details>
+        <details>
+          <summary>Are the labs cloud‑based?</summary>
+          <p>Yes. Many labs run on AWS with credits and safe sandboxes. Local Docker labs are included too.</p>
+        </details>
+        <details>
+          <summary>Will I get a certificate?</summary>
+          <p>Yes, you receive a signed certificate and a verified project portfolio page.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>Contact</h2>
+      <p class="sub">Have questions or want a custom corporate training plan? Reach out.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Write to us</h3>
+          <form onsubmit="event.preventDefault(); alert('Thanks! We\'ll get back to you shortly.'); this.reset();" aria-label="Contact form">
+            <div class="grid" style="grid-template-columns:1fr 1fr">
+              <label>Full Name<br/><input required name="name" placeholder="Your name" style="width:100%"></label>
+              <label>Email<br/><input required type="email" name="email" placeholder="you@example.com" style="width:100%"></label>
+            </div>
+            <label>Message<br/>
+              <textarea required name="msg" rows="4" placeholder="Tell us what you need" style="width:100%"></textarea>
+            </label>
+            <div class="cta" style="margin-top:10px"><button class="btn btn-primary" type="submit">Send Message</button>
+              <a class="btn btn-ghost" href="mailto:hello@corextech.skills">Email Directly</a>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Connect</h3>
+          <p>Join our community and stay updated.</p>
+          <p>📧 <a href="mailto:hello@corextech.skills" style="color:var(--txt)">hello@corextech.skills</a><br/>
+             💬 <a href="https://wa.me/XXXXXXXXXXX" target="_blank" rel="noopener" style="color:var(--txt)">WhatsApp chat</a>
+          </p>
+          <p>📍 India • Remote‑first</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <div>© <span id="year"></span> CoreXtech Skills • All rights reserved.</div>
+      <div>Built with ♥ for learners • <a href="#home" style="color:var(--txt); text-decoration:none">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="wa" href="https://wa.me/XXXXXXXXXXX" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19.11 17.41c-.26-.13-1.5-.74-1.73-.83-.23-.09-.4-.13-.57.13-.17.26-.66.83-.81 1-.15.17-.3.2-.56.07-.26-.13-1.1-.4-2.1-1.27-.78-.69-1.3-1.54-1.45-1.8-.15-.26 0-.4.11-.53.11-.11.26-.3.39-.46.13-.15.17-.26.26-.43.09-.17.04-.33-.02-.46-.06-.13-.57-1.38-.78-1.88-.2-.48-.41-.42-.57-.43l-.49-.01c-.17 0-.43.06-.66.33s-.87.85-.87 2.07 1 2.4 1.14 2.56c.13.17 1.97 3 4.77 4.2.67.29 1.2.46 1.61.59.68.22 1.3.19 1.79.11.55-.08 1.5-.61 1.72-1.2.21-.59.21-1.09.15-1.2-.06-.11-.23-.17-.49-.3z"></path></svg>
+  </a>
+
+  <script>
+    // Simple enhancements
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Improve form inputs style without external CSS
+    for (const el of document.querySelectorAll('input, textarea')){
+      el.style.background = 'rgba(255,255,255,.06)';
+      el.style.border = '1px solid rgba(255,255,255,.15)';
+      el.style.color = 'var(--txt)';
+      el.style.borderRadius = '12px';
+      el.style.padding = '10px 12px';
+      el.addEventListener('focus', ()=> el.style.boxShadow = 'var(--ring)');
+      el.addEventListener('blur',  ()=> el.style.boxShadow = 'none');
+    }
+  </script>
+</body>
+</html>
